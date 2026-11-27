@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix Old Books - S.D.M. Degree College, Honavar</title>
+<style>
+:root{--navy:#14306b;--gold:#d9a521;--bg:#f3f5f9;--line:#d5dbea;--ok:#1b7a3a;--bad:#b3261e;--warn:#8a5a00}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans","Noto Sans Kannada",Arial,sans-serif;background:var(--bg);color:#1b2540}
+header{background:var(--navy);color:#fff;padding:12px 16px;border-bottom:4px solid var(--gold)}
+header h1{margin:0;font-size:20px}header small{opacity:.85;font-size:13px}
+.bar{background:#fff4d6;border-bottom:1px solid #e5c76b;padding:8px 16px}
+.wrap{max-width:1200px;margin:0 auto;padding:12px 16px}
+.box{background:#fff;border-radius:10px;padding:14px;margin-bottom:14px;box-shadow:0 1px 4px #0002}
+h2{margin:0 0 8px;color:var(--navy);font-size:18px}
+button,.fbtn{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:11px 15px;font-size:15px;cursor:pointer;font-family:inherit;display:inline-block}
+button.g{background:var(--ok)}button.s{background:#7a869f}button.r{background:var(--bad)}button.y{background:var(--gold);color:#1b2540;font-weight:bold}
+button:disabled{opacity:.5;cursor:default}.fbtn input{display:none}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:170px}
+label{display:block;font-size:12px;font-weight:bold;color:#3b4a75;margin:8px 0 3px}
+input,select,textarea{width:100%;padding:9px;font-size:15px;border:1px solid #b7c0d6;border-radius:8px;font-family:inherit}
+textarea{min-height:90px}
+.msg{padding:9px 12px;border-radius:8px;margin-top:8px;font-size:14px}
+.msg.ok{background:#d9f5e3}.msg.w{background:#fff4d6}.msg.er{background:#ffdede}.msg.i{background:#e8efff}
+.kn{color:#5a6687;font-size:13px}
+.prog{display:flex;gap:8px;flex-wrap:wrap}.prog div{background:#e8efff;border-radius:8px;padding:6px 12px;font-size:14px}.prog b{font-size:18px;color:var(--navy)}
+.groups{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:340px;overflow:auto}
+.grp{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px;background:#fafbff;font-size:13px}
+.grp b{min-width:80px}.grp img{width:46px;height:62px;object-fit:cover;border-radius:4px;background:#ddd}
+.grp.bad{background:#fff0f0;border-color:#e3a3a0}
+.queue{display:flex;gap:6px;flex-wrap:wrap}
+.q{padding:6px 10px;border-radius:16px;font-size:13px;border:2px solid #c5cde6;background:#fff;cursor:pointer}
+.q.wait{opacity:.7}.q.busy{background:#fff8e6}.q.ready{background:#e8efff;border-color:var(--navy)}.q.done{background:#d9f5e3;border-color:#9bd3ae}.q.skip{background:#eee}.q.err{background:#ffdede;border-color:#e3a3a0}.q.on{outline:3px solid var(--gold)}
+.rv{display:grid;grid-template-columns:230px 1fr;gap:14px}
+@media (max-width:760px){.rv{grid-template-columns:1fr}.photos{display:flex;gap:6px}.photos img{max-height:240px;width:auto;max-width:48%}}
+.rv>div{min-width:0}
+.photos img{width:100%;border-radius:6px;margin-bottom:6px;background:#222;cursor:zoom-in}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media (max-width:600px){.f2{grid-template-columns:1fr}}
+.full{grid-column:1/-1}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin-top:8px;max-height:460px;overflow-y:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff;position:sticky;top:0}
+tr.t{background:#f1fbf4}tr.base{background:#fff6d9}tr.fx td{color:#777}
+td input[type=checkbox]{width:20px;height:20px}td:nth-child(2){white-space:nowrap}
+.flag{display:inline-block;background:#fff3d6;color:var(--warn);border-radius:6px;padding:1px 6px;margin:1px;font-size:12px}
+.flag.r{background:#fde8e6;color:var(--bad)}.flag.g{background:#d9f5e3;color:var(--ok)}
+.pct{font-weight:bold}.small{font-size:12px;color:#5a6687}
+#big{position:fixed;inset:0;background:#000d;display:none;z-index:50;align-items:center;justify-content:center;padding:10px}
+#big img{max-width:100%;max-height:100%}
+.chg{font-size:13px;background:#f6f8ff;border-radius:8px;padding:8px;margin-top:8px}
+.chg s{color:#a33}.chg ins{color:#1b7a3a;text-decoration:none;font-weight:bold}
+</style></head><body>
+<header><h1>Fix Old Books</h1><small>ಹಳೆಯ ಪುಸ್ತಕಗಳ ದಾಖಲೆ ಸರಿಪಡಿಸುವಿಕೆ &middot; S.D.M. Degree College, Honavar &middot; version 28-Nov</small></header>
+<div class="bar"><div class="row" style="align-items:flex-end">
+  <div style="max-width:160px"><label>Desk PIN</label><input id="pin" type="password" autocomplete="off"></div>
+  <div style="max-width:220px"><label>Your name</label><input id="by" placeholder="Staff name"></div>
+  <div style="flex:2"><button class="g" onclick="connect()">Connect</button> <span id="cmsg" class="small"></span></div>
+</div></div>
+<div class="wrap">
+
+<div class="box" id="progBox" style="display:none"><div class="prog" id="prog"></div></div>
+
+<div class="box">
+  <h2>1. Books and photos <span class="kn">/ ಪುಸ್ತಕಗಳು ಮತ್ತು ಫೋಟೋಗಳು</span></h2>
+  <p class="small" style="margin:0">Type the Acc Nos in the same order as the photos. For each book: cover page first, then the details page (title page / imprint).<br>
+  <span class="kn">ಫೋಟೋಗಳ ಕ್ರಮದಲ್ಲೇ Acc No ಬರೆಯಿರಿ. ಪ್ರತಿ ಪುಸ್ತಕಕ್ಕೆ ಮೊದಲು ಮುಖಪುಟ, ನಂತರ ವಿವರ ಪುಟ.</span></p>
+  <div class="row">
+    <div style="flex:1"><label>Acc Nos (one per line, or with commas) <span class="kn">/ ಅಕ್ಸೆಶನ್ ಸಂಖ್ಯೆಗಳು</span></label><textarea id="accs" placeholder="G-111&#10;BBA-18&#10;..." oninput="showGroups()"></textarea></div>
+    <div style="flex:1">
+      <label>Photos per book <span class="kn">/ ಪ್ರತಿ ಪುಸ್ತಕಕ್ಕೆ ಫೋಟೋ</span></label>
+      <select id="per" onchange="showGroups()"><option value="1">1 (cover only)</option><option value="2" selected>2 (cover + details page)</option><option value="3">3 (cover + details + one more)</option><option value="4">4</option></select>
+      <label>Photos or PDF <span class="kn">/ ಫೋಟೋ ಅಥವಾ PDF</span></label>
+      <label class="fbtn">Choose photos / PDF<input type="file" id="files" multiple accept="image/*,application/pdf" onchange="addFiles(this.files);this.value=''"></label>
+      <label class="fbtn s">Camera<input type="file" accept="image/*" capture="environment" onchange="addFiles(this.files);this.value=''"></label>
+      <button class="s" onclick="PH=[];showGroups()">Clear photos</button>
+      <div class="small" id="phInfo" style="margin-top:6px"></div>
+    </div>
+  </div>
+  <div class="groups" id="groups"></div>
+  <div style="margin-top:10px"><button class="y" id="startBtn" onclick="start()">Start: read photos and find copies</button>
+  <button class="s" onclick="startNoPhotos()">Find copies only (no photos)</button></div>
+  <div id="m1"></div>
+</div>
+
+<div class="box" id="qBox" style="display:none">
+  <h2>2. Check each book <span class="kn">/ ಪ್ರತಿ ಪುಸ್ತಕ ಪರಿಶೀಲಿಸಿ</span></h2>
+  <div class="queue" id="queue"></div>
+  <div id="review" style="margin-top:12px"></div>
+</div>
+
+<div class="box">
+  <h2>Recent fixes (Undo) <span class="kn">/ ಇತ್ತೀಚಿನ ತಿದ್ದುಪಡಿಗಳು</span></h2>
+  <button class="s" onclick="loadRecent()">Show</button>
+  <div id="recent"></div>
+</div>
+</div>
+<div id="big" onclick="this.style.display='none'"><img id="bigImg" alt=""></div>
+
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbxvWo77brTJspEP66dkpeNrefHIirAb3s_uUuWFSHl5ChzrPxvTrx0gigGywB668dPH/exec', LIBKEY = 'degree';
+var PIN = '', INIT = null, PH = [], Q = [], CUR = -1, WORKING = false;
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function msg(el, cls, t) { $(el).innerHTML = t ? '<div class="msg ' + cls + '">' + t + '</div>' : ''; }
+
+// ---------------- server ----------------
+function of(req) {
+  if (!PIN) return Promise.reject(new Error('Enter the PIN and press Connect.'));
+  req.pin = PIN;
+  var ctl = new AbortController(), tm = setTimeout(function () { ctl.abort(); }, 300000);
+  return fetch(API, { method: 'POST', credentials: 'omit', redirect: 'follow', signal: ctl.signal, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'ofApi', args: [req] }) })
+    .then(function (r) { clearTimeout(tm); return r.json(); })
+    .then(function (j) { if (j && j.ok) return j.result; throw new Error((j && j.error) || 'Server error'); })
+    .catch(function (e) { clearTimeout(tm); throw new Error(e.name === 'AbortError' ? 'No answer from the server (timed out). Try again.' : (/Not allowed: ofApi/.test(e.message) ? 'The admin web app does not know Fix Old Books yet: add SdmOldFix below AdminPublicApi and deploy a New version.' : e.message)); });
+}
+async function connect() {
+  PIN = $('pin').value.trim();
+  try { sessionStorage.setItem('nb_pin_' + LIBKEY, PIN); localStorage.setItem('nb_by_' + LIBKEY, $('by').value.trim()); } catch (e) {}
+  $('cmsg').textContent = 'Connecting...';
+  try {
+    INIT = await of({ action: 'init' });
+    var w = [];
+    if (!INIT.geminiKey) w.push('Gemini key not set: photos cannot be read.');
+    INIT.tabs.forEach(function (t) { if (!t.newCols) w.push(t.tab + ': new columns not added yet (run ofAddColumns).'); });
+    $('cmsg').innerHTML = '<span style="color:var(--ok)">Connected.</span> ' + esc(w.join(' '));
+    showProg(INIT.fixed);
+  } catch (e) { $('cmsg').innerHTML = '<span style="color:var(--bad)">' + esc(e.message) + '</span>'; }
+}
+function showProg(fixed) {
+  if (!INIT) return; if (fixed != null) INIT.fixed = fixed;
+  var p = INIT.total ? (100 * INIT.fixed / INIT.total) : 0;
+  $('progBox').style.display = '';
+  $('prog').innerHTML = '<div>Books in register: <b>' + INIT.total.toLocaleString() + '</b></div><div>Copies fixed: <b>' + INIT.fixed.toLocaleString() + '</b> (' + p.toFixed(2) + '%)</div>' +
+    '<div>This session: <b>' + Q.filter(function (x) { return x.status === 'done'; }).length + '</b> books</div>';
+}
+
+// ---------------- photos ----------------
+function loadImg(src) { return new Promise(function (ok, bad) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { bad(new Error('Photo could not be opened')); }; i.src = src; }); }
+function toJpeg(img, maxSide, q) {
+  var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, k = Math.min(1, maxSide / Math.max(w, h));
+  var c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', q || 0.82);
+}
+async function addFiles(list) {
+  var files = Array.prototype.slice.call(list || []);
+  files.sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { numeric: true }); });
+  $('phInfo').textContent = 'Opening ' + files.length + ' file(s)...';
+  for (var f of files) {
+    try {
+      if (/pdf$/i.test(f.type) || /\.pdf$/i.test(f.name)) {
+        if (typeof pdfjsLib === 'undefined') throw new Error('PDF tool did not load');
+        try { pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'; } catch (e) {}
+        var pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+        for (var p = 1; p <= pdf.numPages; p++) {
+          $('phInfo').textContent = f.name + ': page ' + p + ' of ' + pdf.numPages;
+          var pg = await pdf.getPage(p), vp0 = pg.getViewport({ scale: 1 }), sc = Math.min(3, 1500 / Math.max(vp0.width, vp0.height)), vp = pg.getViewport({ scale: sc });
+          var c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+          await pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+          PH.push(c.toDataURL('image/jpeg', 0.82));
+        }
+      } else {
+        var url = URL.createObjectURL(f), img = await loadImg(url);
+        PH.push(toJpeg(img, 1500)); URL.revokeObjectURL(url);
+      }
+    } catch (e) { msg('m1', 'er', esc(f.name + ': ' + e.message)); }
+  }
+  showGroups();
+}
+function accList() { return $('accs').value.split(/[\s,;]+/).map(function (s) { return s.trim().toUpperCase(); }).filter(function (s) { return /^[A-Z]+-?\d+$/.test(s); }).map(function (s) { return s.replace(/^([A-Z]+)(\d)/, '$1-$2'); }); }
+function showGroups() {
+  var a = accList(), per = +$('per').value, need = a.length * per, h = '';
+  $('phInfo').innerHTML = PH.length + ' photo(s) / pages. ' + (a.length ? a.length + ' book(s) need ' + need + '.' : '') +
+    (PH.length && a.length && PH.length !== need ? ' <b style="color:var(--bad)">Count does not match: check the order below.</b>' : '');
+  a.forEach(function (id, i) {
+    var ph = PH.slice(i * per, i * per + per);
+    h += '<div class="grp' + (PH.length && ph.length < per ? ' bad' : '') + '"><b>' + esc(id) + '</b>' + ph.map(function (s, j) { return '<img src="' + s + '" title="' + (j ? 'details' : 'cover') + '" onclick="big(this.src)">'; }).join('') +
+      (PH.length && ph.length < per ? ' missing photo' : '') + '</div>';
+  });
+  if (PH.length > need && a.length) h += '<div class="grp bad">' + (PH.length - need) + ' extra photo(s) not used</div>';
+  $('groups').innerHTML = h;
+}
+function big(src) { $('bigImg').src = src; $('big').style.display = 'flex'; }
+
+// ---------------- queue ----------------
+function start() { queueUp(true); }
+function startNoPhotos() { queueUp(false); }
+function queueUp(withPhotos) {
+  if (!PIN) return msg('m1', 'er', 'Enter the PIN and press Connect first.');
+  var a = accList(), per = +$('per').value;
+  if (!a.length) return msg('m1', 'er', 'Type at least one Acc No.');
+  if (withPhotos && !PH.length) return msg('m1', 'er', 'Add the photos first (or press "Find copies only").');
+  a.forEach(function (id, i) {
+    var ph = withPhotos ? PH.slice(i * per, i * per + per) : [];
+    Q.push({ id: id, photos: ph, status: 'wait', note: '', form: null, rec: {}, cutter: '', find: null, fullEdited: false });
+  });
+  PH = []; $('accs').value = ''; showGroups();
+  msg('m1', 'ok', a.length + ' book(s) added to the list below. Reading starts now; you can check the first book as soon as it is ready.');
+  $('qBox').style.display = '';
+  drawQueue(); work();
+}
+function drawQueue() {
+  var lab = { wait: 'waiting', busy: 'reading...', ready: 'check', done: 'done', skip: 'skipped', err: 'problem' };
+  $('queue').innerHTML = Q.map(function (q, i) { return '<span class="q ' + q.status + (i === CUR ? ' on' : '') + '" onclick="openQ(' + i + ')">' + esc(q.id) + ' &middot; ' + lab[q.status] + '</span>'; }).join('');
+  showProg();
+}
+async function work() {
+  if (WORKING) return; WORKING = true;
+  try {
+    while (true) {
+      var i = Q.findIndex(function (q) { return q.status === 'wait'; }); if (i < 0) break;
+      var q = Q[i]; q.status = 'busy'; drawQueue();
+      try {
+        if (q.photos.length) {
+          var img = { cover: q.photos[0] }; if (q.photos[1]) img.details = q.photos[1]; if (q.photos[2]) img.intro1 = q.photos[2]; if (q.photos[3]) img.intro2 = q.photos[3];
+          try { var r = await of({ action: 'read', images: img }); q.form = r.form; q.rec = r.rec; q.cutter = r.cutter; }
+          catch (e) { q.note = 'Photos not read: ' + e.message + ' You can type the details yourself.'; }
+        }
+        q.find = await of({ action: 'find', id: q.id, title: q.form ? q.form.title : '', author: q.form ? (q.rec.authorEn || q.form.author) : '' });
+        if (!q.form) q.form = { title: '', subtitle: '', author: '', publisher: '', subjects: '', callNo: '', cc: '', fullCall: '' };
+        q.find.copies.forEach(function (c) { c.on = c.tick; });
+        q.status = 'ready';
+      } catch (e) { q.status = 'err'; q.note = e.message; }
+      drawQueue();
+      if (CUR < 0 || (Q[CUR] && /done|skip/.test(Q[CUR].status))) { var nx = Q.findIndex(function (x) { return x.status === 'ready' || x.status === 'err'; }); if (nx >= 0) openQ(nx); }
+      else if (CUR === i) openQ(i);
+    }
+  } finally { WORKING = false; }
+}
+function retry(i) { Q[i].status = 'wait'; Q[i].note = ''; drawQueue(); work(); }
+
+// ---------------- review one book ----------------
+var FL = [['title', 'Title', 'ಶೀರ್ಷಿಕೆ', 1], ['subtitle', 'Subtitle', 'ಉಪಶೀರ್ಷಿಕೆ', 1], ['author', 'Author (surname first)', 'ಲೇಖಕ', 0], ['publisher', 'Publisher', 'ಪ್ರಕಾಶಕ', 0],
+  ['subjects', 'Subject added entry (; between)', 'ವಿಷಯ', 1], ['callNo', 'DDC (Item Call Number)', 'DDC', 0], ['cc', 'CC (Colon)', 'ಕೋಲನ್', 0], ['fullCall', 'Full call number', 'ಪೂರ್ಣ ಕಾಲ್ ನಂಬರ್', 0]];
+function openQ(i) {
+  CUR = i; drawQueue();
+  var q = Q[i], h = '';
+  if (q.status === 'wait' || q.status === 'busy') { $('review').innerHTML = '<div class="msg i">' + esc(q.id) + ' is still being read. Please wait...</div>'; return; }
+  if (q.status === 'err') { $('review').innerHTML = '<div class="msg er"><b>' + esc(q.id) + ':</b> ' + esc(q.note) + '</div><button onclick="retry(' + i + ')">Try again</button> <button class="s" onclick="skip(' + i + ')">Skip</button>'; return; }
+  var f = q.find, b = f.base;
+  h += '<div class="rv"><div class="photos">' + (q.photos.length ? q.photos.map(function (s) { return '<img src="' + s + '" onclick="big(this.src)">'; }).join('') : '<div class="small">No photos.</div>') + '</div><div>';
+  h += '<div class="small">Acc No <b>' + esc(b.id) + '</b> (' + esc(b.tab) + ', row ' + b.row + ') &middot; old title: <b>' + esc(b.title) + '</b> &middot; old author: ' + esc(b.author) + '</div>';
+  if (q.note) h += '<div class="msg w">' + esc(q.note) + '</div>';
+  if (q.done) h += '<div class="msg ok">' + q.done + '</div>';
+  h += '<div class="f2">';
+  FL.forEach(function (x) {
+    h += '<div class="' + (x[3] ? 'full' : '') + '"><label>' + x[1] + ' <span class="kn">/ ' + x[2] + '</span></label><input id="f_' + x[0] + '" value="' + esc(q.form[x[0]]) + '" oninput="formEdit(\'' + x[0] + '\')"></div>';
+  });
+  h += '</div><div id="volWarn"></div>';
+  var n = f.copies.filter(function (c) { return c.on; }).length;
+  h += '<h2 style="margin-top:14px">Copies of this book <span class="kn">/ ಈ ಪುಸ್ತಕದ ಪ್ರತಿಗಳು</span></h2>';
+  h += '<div class="small">Ticked = same book (found automatically). Untick a copy that is a different book. Price, dates and Acc No of each copy are not changed. ' +
+    '<span class="kn">ಬೇರೆ ಪುಸ್ತಕವಾದರೆ ಟಿಕ್ ತೆಗೆಯಿರಿ.</span>' + (f.cut ? ' <b>Only the 400 closest are shown.</b>' : '') + '</div>';
+  h += '<div style="margin-top:6px"><button class="s" onclick="tickAll(1)">Tick all shown</button> <button class="s" onclick="tickAll(0)">Untick all</button> <button class="s" onclick="tickAuto()">Back to automatic ticks</button> ' +
+    '<input id="addAcc" placeholder="add Acc No" style="width:130px;display:inline-block"> <button class="s" onclick="addCopy()">Add copy</button> <button class="s" onclick="searchAgain()">Search again with the boxes above</button></div>';
+  h += '<div class="tw"><table><thead><tr><th></th><th>Acc No</th><th>Tab</th><th>Old title</th><th>Old author</th><th>Publisher</th><th>Price</th><th>Date acc.</th><th>Match</th><th>Note</th></tr></thead><tbody>';
+  f.copies.forEach(function (c, k) {
+    var notes = [];
+    if (c.base) notes.push('<span class="flag g">photographed copy</span>');
+    if (c.isbn) notes.push('<span class="flag g">same ISBN</span>');
+    if (c.vol) notes.push('<span class="flag r">' + esc(c.vol) + '</span>');
+    if (c.fixed) notes.push('<span class="flag">already fixed (' + esc(c.fixed) + ')</span>');
+    if (c.status) notes.push('<span class="flag">' + esc(c.status) + '</span>');
+    h += '<tr class="' + (c.base ? 'base ' : '') + (c.on ? 't ' : '') + (c.fixed ? 'fx' : '') + '"><td><input type="checkbox" ' + (c.on ? 'checked' : '') + ' onchange="tick(' + k + ',this.checked)"></td><td><b>' + esc(c.id) + '</b></td><td>' + esc(c.tab) + '</td><td>' + esc(c.title) + (c.subtitle ? ' : ' + esc(c.subtitle) : '') + '</td><td>' + esc(c.author) +
+      '</td><td>' + esc(c.publisher) + '</td><td>' + esc(c.price) + '</td><td>' + esc(c.accDate) + '</td><td class="pct">' + c.score + '%<div class="small">title ' + c.tsim + (c.asim == null ? '' : ', author ' + c.asim) + '</div></td><td>' + notes.join(' ') + '</td></tr>';
+  });
+  h += '</tbody></table></div>';
+  h += '<label class="small" style="font-weight:normal;margin-top:10px"><input type="checkbox" id="mk" checked style="width:auto"> Also make the KOHA_MARC rows (for the Koha .mrc file)</label>';
+  h += '<div style="margin-top:10px"><button class="g" id="apBtn" onclick="apply(' + i + ')">Apply to ' + n + ' ticked copies</button> <button class="s" onclick="skip(' + i + ')">Skip this book</button> <button class="s" onclick="nextQ()">Next book</button></div><div id="m2"></div>';
+  h += '</div></div>';
+  $('review').innerHTML = h; volCheck();
+}
+function readForm() { var q = Q[CUR]; FL.forEach(function (x) { q.form[x[0]] = $('f_' + x[0]).value.trim(); }); return q.form; }
+function cutterOf(author) { var a = String(author || '').split(',')[0].replace(/\(.*?\)/g, '').replace(/^(dr|prof|shri|smt)\.?\s+/i, '').replace(/[^A-Za-z]/g, ''); return a.slice(0, 3).toUpperCase(); }
+function formEdit(k) {
+  var q = Q[CUR];
+  if (k === 'fullCall') q.fullEdited = true;
+  if ((k === 'callNo' || k === 'author') && !q.fullEdited) {
+    var d = $('f_callNo').value.trim(), cut = cutterOf($('f_author').value) || q.cutter || '';
+    $('f_fullCall').value = d ? (d + ' ' + cut).trim() : '';
+  }
+  readForm(); volCheck();
+}
+// old title has "Vol II" but the new title does not -> warn
+function vols(t) { var m = String(t || '').toUpperCase().match(/\b(VOL|VOLUME|PART|PT|PAPER|BOOK)\.?\s*[-:]?\s*([IVX]+|\d+)\b/); return m ? m[2] : ''; }
+function volCheck() {
+  var q = Q[CUR]; if (!q || !q.find) return;
+  var ov = vols(q.find.base.title), nt = (q.form.title + ' ' + q.form.subtitle), nv = vols(nt);
+  $('volWarn').innerHTML = ov && !nv ? '<div class="msg er">The old title has <b>Vol / Part ' + esc(ov) + '</b> but the new title does not. Add it to the Title (for example "' + esc(q.form.title) + ' Vol. ' + esc(ov) + '") so the volumes stay separate.</div>' : '';
+}
+function tick(k, on) { Q[CUR].find.copies[k].on = on; readForm(); var n = Q[CUR].find.copies.filter(function (c) { return c.on; }).length; $('apBtn').textContent = 'Apply to ' + n + ' ticked copies'; }
+function tickAll(on) { readForm(); Q[CUR].find.copies.forEach(function (c) { c.on = on ? true : c.base; }); openQ(CUR); }
+function tickAuto() { readForm(); Q[CUR].find.copies.forEach(function (c) { c.on = c.tick; }); openQ(CUR); }
+async function refind(more) {
+  var q = Q[CUR], keep = {}; readForm();
+  q.find.copies.forEach(function (c) { keep[c.id] = c.on; });
+  msg('m2', 'i', 'Searching...');
+  try {
+    var f = await of({ action: 'find', id: q.id, title: q.form.title, author: q.rec.authorEn || q.form.author, more: more });
+    f.copies.forEach(function (c) { c.on = keep[c.id] !== undefined ? keep[c.id] : c.tick; if (more.indexOf(c.id) >= 0) c.on = true; });
+    q.find = f; openQ(CUR);
+  } catch (e) { msg('m2', 'er', esc(e.message)); }
+}
+function addCopy() { var a = $('addAcc').value.trim().toUpperCase().replace(/^([A-Z]+)(\d)/, '$1-$2'); if (a) refind([a].concat(Q[CUR].find.copies.filter(function (c) { return c.on; }).map(function (c) { return c.id; }))); }
+function searchAgain() { refind(Q[CUR].find.copies.filter(function (c) { return c.on; }).map(function (c) { return c.id; })); }
+async function apply(i) {
+  var q = Q[i], form = readForm(), cs = q.find.copies.filter(function (c) { return c.on; });
+  if (!form.title) return msg('m2', 'er', 'Title cannot be empty.');
+  if (!cs.length) return msg('m2', 'er', 'Tick at least one copy.');
+  $('apBtn').disabled = true; msg('m2', 'i', 'Writing ' + cs.length + ' copies...');
+  try {
+    var cover = '', det = '';
+    if (q.photos[0]) cover = toJpeg(await loadImg(q.photos[0]), 900, 0.8);
+    if (q.photos[1]) det = toJpeg(await loadImg(q.photos[1]), 1200, 0.8);
+    var r = await of({ action: 'apply', base: q.find.base.id, copies: cs.map(function (c) { return { id: c.id, tab: c.tab, row: c.row }; }), form: form, rec: q.rec,
+      cover: cover, details: det, by: $('by').value.trim(), marc: $('mk').checked });
+    q.status = 'done'; q.fixNo = r.fixNo;
+    q.done = 'Fix ' + r.fixNo + ': ' + r.copies + ' copies corrected (' + r.cells + ' cells), ' + r.marc + ' Koha rows' + (r.cover ? ', cover saved' : '') + '. ' +
+      (r.problems.length ? '<br>Note: ' + esc(r.problems.join('; ')) : '') + ' <button class="r" onclick="undo(' + r.fixNo + ')">Undo</button>';
+    showProg(r.fixed); drawQueue();
+    var nx = Q.findIndex(function (x, k) { return k !== i && x.status === 'ready'; });
+    if (nx >= 0) { openQ(nx); msg('m2', 'ok', 'Saved ' + esc(q.id) + ' (fix ' + r.fixNo + '). Now: ' + esc(Q[nx].id) + '.'); } else openQ(i);
+  } catch (e) { msg('m2', 'er', esc(e.message)); $('apBtn').disabled = false; }
+}
+function skip(i) { Q[i].status = 'skip'; drawQueue(); nextQ(); }
+function nextQ() { var nx = Q.findIndex(function (x, k) { return k > CUR && /ready|err/.test(x.status); }); if (nx < 0) nx = Q.findIndex(function (x) { return /ready|err/.test(x.status); }); if (nx >= 0) openQ(nx); else $('review').innerHTML = '<div class="msg ok">No more books to check. Add more above.</div>'; }
+
+// ---------------- recent + undo ----------------
+async function loadRecent() {
+  try {
+    var r = await of({ action: 'recent' });
+    $('recent').innerHTML = r.fixes.length ? '<div class="tw"><table><thead><tr><th>Fix</th><th>When</th><th>By</th><th>Title</th><th>Copies</th><th></th></tr></thead><tbody>' + r.fixes.map(function (x) {
+      return '<tr><td>' + esc(x.fixNo) + '</td><td>' + esc(x.on) + '</td><td>' + esc(x.by) + '</td><td>' + esc(x.title) + '<div class="small">' + esc(x.ids.join(', ')) + (x.count > x.ids.length ? ' ...' : '') + '</div></td><td>' + x.count + '</td><td><button class="r" onclick="undo(' + esc(x.fixNo) + ')">Undo</button></td></tr>';
+    }).join('') + '</tbody></table></div>' : '<div class="small">No fixes yet.</div>';
+  } catch (e) { $('recent').innerHTML = '<div class="msg er">' + esc(e.message) + '</div>'; }
+}
+async function undo(n) {
+  if (!confirm('Undo fix ' + n + '? The old Title, Author ... come back in all its copies.')) return;
+  try {
+    var r = await of({ action: 'undo', fixNo: String(n), by: $('by').value.trim() });
+    alert('Fix ' + n + ' undone: ' + r.cells + ' cells back, ' + r.copies + ' copies.' + (r.notBack.length ? '\nNot put back (changed again later): ' + r.notBack.join('; ') : '') + '\n' + r.note);
+    Q.forEach(function (q) { if (q.fixNo == n) { q.status = 'ready'; q.done = 'Fix ' + n + ' was undone.'; } });
+    drawQueue(); loadRecent(); connect();
+  } catch (e) { alert(e.message); }
+}
+try { $('pin').value = sessionStorage.getItem('nb_pin_' + LIBKEY) || ''; $('by').value = localStorage.getItem('nb_by_' + LIBKEY) || ''; if ($('pin').value) connect(); } catch (e) {}
+showGroups();
+</script></body></html>
